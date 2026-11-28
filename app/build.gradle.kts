@@ -31,6 +31,21 @@ android {
         buildConfigField("String", "LOGIN_TITLE", "\"" + cfg("LOGIN_TITLE", "Ujian Online MAN Keerom") + "\"")
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = rootProject.file("keystore.jks")
+            storePassword = cfg("KEYSTORE_PASSWORD", "")
+            keyAlias = cfg("KEY_ALIAS", "ujianmankeerom26")
+            keyPassword = cfg("KEY_PASSWORD", "")
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
+
     buildFeatures {
         buildConfig = true
     }

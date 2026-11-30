@@ -21,8 +21,8 @@ android {
         applicationId = cfg("APP_ID", "id.dstech.ujianmankeerom")
         minSdk = cfg("MIN_SDK", "26").toInt()
         targetSdk = cfg("TARGET_SDK", "34").toInt()
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = cfg("VERSION_CODE", "1").toInt()
+        versionName = cfg("VERSION_NAME", "1.0")
 
         manifestPlaceholders["appName"] = cfg("APP_NAME", "Ujian MAN")
         buildConfigField("String", "APP_NAME", "\"" + cfg("APP_NAME", "Ujian MAN") + "\"")
@@ -36,7 +36,7 @@ android {
             storeFile = rootProject.file("keystore.jks")
             storePassword = cfg("KEYSTORE_PASSWORD", "")
             keyAlias = cfg("KEY_ALIAS", "ujianmankeerom26")
-            keyPassword = cfg("KEY_PASSWORD", "")
+            keyPassword = cfg("KEYSTORE_PASSWORD", "")
         }
     }
 

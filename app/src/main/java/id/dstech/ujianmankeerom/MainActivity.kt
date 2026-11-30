@@ -737,18 +737,21 @@ class MainActivity : AppCompatActivity() {
                     canvas.drawRect(left, h - bh, left + w / 6f, h, paint)
                 }
             } else {
+                val sw = h / 9f
                 val cx = w / 2f
+                val cy = h - sw - h * 0.1f
+                val maxR = minOf(cx, cy) - sw
                 paint.style = Paint.Style.STROKE
-                paint.strokeWidth = h / 9f
+                paint.strokeWidth = sw
                 paint.strokeCap = Paint.Cap.ROUND
                 for (i in 0 until 3) {
-                    val r = h * (i + 1) / 3f
+                    val r = maxR * (i + 1) / 3f
                     paint.color = if (i < level - 1) color else inactive
-                    canvas.drawArc(cx - r, h - r, cx + r, h + r, 225f, 90f, false, paint)
+                    canvas.drawArc(cx - r, cy - r, cx + r, cy + r, 225f, 90f, false, paint)
                 }
                 paint.style = Paint.Style.FILL
                 paint.color = if (level >= 1) color else inactive
-                canvas.drawCircle(cx, h - h / 8f, h / 9f, paint)
+                canvas.drawCircle(cx, cy, sw, paint)
             }
         }
     }

@@ -28,7 +28,6 @@ android {
         buildConfigField("String", "APP_NAME", "\"" + cfg("APP_NAME", "Ujian MAN") + "\"")
         buildConfigField("String", "PASSWORD", "\"" + cfg("PASSWORD", "MAN123") + "\"")
         buildConfigField("String", "HOME_URL", "\"" + cfg("HOME_URL", "https://mankeerom.yzz.me/ujian") + "\"")
-        buildConfigField("String", "LOGIN_TITLE", "\"" + cfg("LOGIN_TITLE", "Ujian Online MAN Keerom") + "\"")
     }
 
     signingConfigs {

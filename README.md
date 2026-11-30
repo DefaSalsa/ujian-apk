@@ -22,7 +22,6 @@ Semua pengaturan ada di file `build.env`. Ubah nilainya, lalu upload ulang dan j
 | `APP_ID` | ID unik aplikasi (package) | `id.dstech.ujianmankeerom` |
 | `PASSWORD` | Password untuk masuk dan keluar | `MAN123` |
 | `HOME_URL` | Alamat halaman ujian | `https://mankeerom.yzz.me/ujian` |
-| `LOGIN_TITLE` | Judul di halaman login | `Ujian Online MAN Keerom` |
 | `MIN_SDK` | Versi Android minimal | `26` |
 | `TARGET_SDK` | Versi Android target | `34` |
 | `LOGO` | File logo (PNG, sebaiknya persegi) untuk ikon dan halaman login | `logo.png` |

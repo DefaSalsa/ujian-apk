@@ -27,6 +27,7 @@ android {
         manifestPlaceholders["appName"] = cfg("APP_NAME", "Ujian MAN")
         buildConfigField("String", "APP_NAME", "\"" + cfg("APP_NAME", "Ujian MAN") + "\"")
         buildConfigField("String", "PASSWORD", "\"" + cfg("PASSWORD", "MAN123") + "\"")
+        buildConfigField("String", "ALARM_KEY", "\"" + cfg("ALARM_KEY", "") + "\"")
         buildConfigField("String", "HOME_URL", "\"" + cfg("HOME_URL", "https://mankeerom.yzz.me/ujian") + "\"")
     }
 

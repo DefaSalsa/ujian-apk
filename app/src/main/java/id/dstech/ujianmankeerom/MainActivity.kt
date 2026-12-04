@@ -112,6 +112,7 @@ class MainActivity : AppCompatActivity() {
         web = WebView(this).apply {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
+            settings.userAgentString = settings.userAgentString + " UjianApp/" + context.packageName
             webViewClient = object : WebViewClient() {
                 // Jaringan putus: tampilkan info jaringan lemah lalu coba lagi otomatis
                 override fun onReceivedError(

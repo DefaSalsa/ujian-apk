@@ -36,6 +36,13 @@ jobs:
       - name: Buka keystore
         run: base64 -d keystore.b64 > keystore.jks
 
+      - name: Enkripsi alarm
+        run: |
+          mkdir -p app/src/main/res/raw
+          K="$(printf %s "$ALARM_KEY" | sha256sum | cut -d' ' -f1)"
+          IV="$(printf %s "$ALARM_KEY" | md5sum | cut -d' ' -f1)"
+          openssl enc -aes-256-cbc -K "$K" -iv "$IV" -in alarm.wav -out app/src/main/res/raw/alarm.enc
+
       - name: Pasang logo
         run: |
           mkdir -p app/src/main/res/drawable

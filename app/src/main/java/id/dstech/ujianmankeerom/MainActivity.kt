@@ -569,6 +569,22 @@ class MainActivity : AppCompatActivity() {
         } catch (e: Exception) {}
     }
 
+    // Alarm disimpan terenkripsi di res/raw. Didekripsi ke folder cache aplikasi saat akan diputar
+    private fun alarmFile(): java.io.File {
+        val out = java.io.File(cacheDir, "alarm.wav")
+        if (out.exists() && out.length() > 0) return out
+        val enc = resources.openRawResource(R.raw.alarm).use { it.readBytes() }
+        val bytes = BuildConfig.ALARM_KEY.toByteArray(Charsets.UTF_8)
+        val key = javax.crypto.spec.SecretKeySpec(
+            java.security.MessageDigest.getInstance("SHA-256").digest(bytes), "AES")
+        val iv = javax.crypto.spec.IvParameterSpec(
+            java.security.MessageDigest.getInstance("MD5").digest(bytes))
+        val cipher = javax.crypto.Cipher.getInstance("AES/CBC/PKCS5Padding")
+        cipher.init(javax.crypto.Cipher.DECRYPT_MODE, key, iv)
+        out.writeBytes(cipher.doFinal(enc))
+        return out
+    }
+
     private fun startAlarm(loop: Boolean, onDone: (() -> Unit)?) {
         try {
             // Volume alarm dinaikkan ke maksimum
@@ -591,7 +607,7 @@ class MainActivity : AppCompatActivity() {
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                     .build()
             )
-            player.setDataSource(this, Uri.parse("android.resource://$packageName/${R.raw.alarm}"))
+            player.setDataSource(alarmFile().absolutePath)
             player.isLooping = loop
             player.setVolume(1f, 1f)
             player.prepare()
